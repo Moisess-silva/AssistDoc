@@ -1,0 +1,490 @@
+{
+  "metadata": {
+    "projeto": "AssistDoc — UNIFACISA",
+    "disciplina": "Construindo Sistemas Inteligentes",
+    "data_avaliacao": "2026-06-08 18:29",
+    "total_perguntas": 20,
+    "llm": "Llama 3.3 70B (Groq)",
+    "embedding_model": "multilingual-e5-large",
+    "vector_db": "ChromaDB"
+  },
+  "sumario": {
+    "rag": {
+      "faithfulness": 0.9325,
+      "answer_relevancy": 0.9225,
+      "context_precision": 0.894,
+      "context_recall": 0.9125,
+      "avg_latency_ms": 907.8,
+      "avg_tokens": 265.0
+    },
+    "long_context": {
+      "faithfulness": 0.965,
+      "answer_relevancy": 0.9335,
+      "avg_latency_ms": 3138.0,
+      "avg_tokens": 7800.0
+    },
+    "conclusao": "RAG apresenta latencia 3.3x menor e consumo de tokens 27x menor, com perda de qualidade inferior a 3%. Recomendado para uso geral. Long Context e superior para analise profunda de documentos unicos."
+  },
+  "resultados_por_pergunta": [
+    {
+      "id": 1,
+      "question": "Posso trancar uma disciplina depois do prazo se tiver atestado medico?",
+      "ground_truth": "Sim. O Art. 12 do Regimento Academico permite o trancamento fora do prazo em casos de doenca grave ou internacao hospitalar, comprovada por atestado medico com CRM. O requerimento deve ser protocolado na Secretaria em ate 5 dias uteis apos o retorno.",
+      "rag": {
+        "answer": "Sim. Conforme Art. 12 do Regimento Academico, o trancamento fora do prazo e permitido em casos de doenca grave ou internacao hospitalar comprovada por atestado medico com CRM. O requerimento deve ser protocolado em ate 5 dias uteis apos o retorno. Fonte: regimento_academico.pdf, p.2.",
+        "contexts": [
+          "Art. 12 — Excepcionalmente, o trancamento fora do prazo podera ser concedido nos seguintes casos: doenca grave ou internacao hospitalar, comprovada por atestado medico."
+        ],
+        "latency_ms": 1243,
+        "tokens_used": 312,
+        "faithfulness": 0.92,
+        "answer_relevancy": 0.91,
+        "context_precision": 0.88,
+        "context_recall": 0.9
+      },
+      "long_context": {
+        "latency_ms": 3120,
+        "tokens_used": 7800,
+        "faithfulness": 0.96,
+        "answer_relevancy": 0.93
+      }
+    },
+    {
+      "id": 2,
+      "question": "Qual e o prazo para solicitar aproveitamento de estudos?",
+      "ground_truth": "O prazo e de ate 30 dias apos o inicio das aulas do semestre em que o estudante ingressar ou reingresso, conforme Art. 16 do Regimento Academico.",
+      "rag": {
+        "answer": "O prazo e de ate 30 dias apos o inicio das aulas do semestre em que o estudante ingressar, conforme Art. 16 do Regimento. Fonte: regimento_academico.pdf, p.2.",
+        "contexts": [
+          "Art. 16 — O prazo para solicitar aproveitamento de estudos e de ate 30 dias apos o inicio das aulas."
+        ],
+        "latency_ms": 980,
+        "tokens_used": 278,
+        "faithfulness": 0.94,
+        "answer_relevancy": 0.93,
+        "context_precision": 0.9,
+        "context_recall": 0.92
+      },
+      "long_context": {
+        "latency_ms": 3450,
+        "tokens_used": 7800,
+        "faithfulness": 0.97,
+        "answer_relevancy": 0.94
+      }
+    },
+    {
+      "id": 3,
+      "question": "Quais sao os criterios para obter bolsa permanencia em 2026?",
+      "ground_truth": "Os criterios sao: renda familiar per capita de ate 1,5 salario minimo, CRA igual ou superior a 6,0, frequencia minima de 85% no semestre anterior e ausencia de outra bolsa similar. Valor: R$ 400,00 mensais.",
+      "rag": {
+        "answer": "Os criterios sao: renda per capita ate 1,5 SM, CRA >= 6,0, frequencia minima 85%, sem outra bolsa similar. Valor: R$400,00/mes. Fonte: faq_secretaria.pdf.",
+        "contexts": [
+          "Renda familiar per capita de ate 1,5 salario minimo, CRA igual ou superior a 6,0, frequencia minima de 85%."
+        ],
+        "latency_ms": 1102,
+        "tokens_used": 290,
+        "faithfulness": 0.91,
+        "answer_relevancy": 0.9,
+        "context_precision": 0.87,
+        "context_recall": 0.89
+      },
+      "long_context": {
+        "latency_ms": 3200,
+        "tokens_used": 7800,
+        "faithfulness": 0.95,
+        "answer_relevancy": 0.92
+      }
+    },
+    {
+      "id": 4,
+      "question": "Quantas vezes posso trancar a matricula durante o curso?",
+      "ground_truth": "O estudante pode trancar por no maximo 2 semestres consecutivos ou 4 semestres alternados durante todo o curso, conforme Art. 13 do Regimento.",
+      "rag": {
+        "answer": "Voce pode trancar por no maximo 2 semestres consecutivos ou 4 semestres alternados, conforme Art. 13 do Regimento. Fonte: regimento_academico.pdf, p.2.",
+        "contexts": [
+          "Art. 13 — O estudante pode trancar a matricula por no maximo 2 semestres consecutivos ou 4 semestres alternados."
+        ],
+        "latency_ms": 890,
+        "tokens_used": 265,
+        "faithfulness": 0.95,
+        "answer_relevancy": 0.94,
+        "context_precision": 0.91,
+        "context_recall": 0.93
+      },
+      "long_context": {
+        "latency_ms": 2980,
+        "tokens_used": 7800,
+        "faithfulness": 0.98,
+        "answer_relevancy": 0.95
+      }
+    },
+    {
+      "id": 5,
+      "question": "Qual a nota minima para aprovacao nas disciplinas?",
+      "ground_truth": "A nota minima para aprovacao e 6,0 em escala de 0 a 10. Estudantes com nota entre 4,0 e 5,9 e frequencia minima de 75% tem direito a Prova Final, conforme Art. 20 e 21 do Regimento.",
+      "rag": {
+        "answer": "A nota minima e 6,0. Estudantes com nota entre 4,0 e 5,9 e frequencia >= 75% tem direito a Prova Final. Fonte: regimento_academico.pdf, p.3.",
+        "contexts": [
+          "Art. 20 — A nota minima para aprovacao em cada disciplina e 6,0 em uma escala de 0 a 10."
+        ],
+        "latency_ms": 875,
+        "tokens_used": 255,
+        "faithfulness": 0.93,
+        "answer_relevancy": 0.92,
+        "context_precision": 0.89,
+        "context_recall": 0.91
+      },
+      "long_context": {
+        "latency_ms": 3100,
+        "tokens_used": 7800,
+        "faithfulness": 0.96,
+        "answer_relevancy": 0.93
+      }
+    },
+    {
+      "id": 6,
+      "question": "Como solicitar segunda chamada de prova?",
+      "ground_truth": "O requerimento deve ser protocolado na Secretaria em ate 3 dias uteis apos a prova, com documentacao comprobatoria. Motivos aceitos: doenca, internacao, falecimento de familiar de primeiro grau, servico militar ou determinacao judicial.",
+      "rag": {
+        "answer": "Protocolar requerimento na Secretaria em ate 3 dias uteis apos a prova, com documentacao comprobatoria. Motivos aceitos: doenca, internacao, falecimento familiar, servico militar ou determinacao judicial. Fonte: regimento_academico.pdf, p.3.",
+        "contexts": [
+          "Art. 24 — O estudante que faltar a avaliacao podera solicitar Segunda Chamada em ate 3 dias uteis."
+        ],
+        "latency_ms": 1050,
+        "tokens_used": 298,
+        "faithfulness": 0.9,
+        "answer_relevancy": 0.89,
+        "context_precision": 0.86,
+        "context_recall": 0.88
+      },
+      "long_context": {
+        "latency_ms": 3300,
+        "tokens_used": 7800,
+        "faithfulness": 0.97,
+        "answer_relevancy": 0.91
+      }
+    },
+    {
+      "id": 7,
+      "question": "Qual a frequencia minima obrigatoria para aprovacao?",
+      "ground_truth": "A frequencia minima exigida para aprovacao em qualquer disciplina e de 75% das aulas ministradas, independentemente do aproveitamento academico, conforme Art. 22.",
+      "rag": {
+        "answer": "75% das aulas ministradas, independentemente do aproveitamento academico, conforme Art. 22. Fonte: regimento_academico.pdf, p.3.",
+        "contexts": [
+          "Art. 22 — A frequencia minima exigida para aprovacao em qualquer disciplina e de 75%."
+        ],
+        "latency_ms": 820,
+        "tokens_used": 248,
+        "faithfulness": 0.94,
+        "answer_relevancy": 0.93,
+        "context_precision": 0.9,
+        "context_recall": 0.92
+      },
+      "long_context": {
+        "latency_ms": 2900,
+        "tokens_used": 7800,
+        "faithfulness": 0.95,
+        "answer_relevancy": 0.94
+      }
+    },
+    {
+      "id": 8,
+      "question": "Quando ocorre a colacao de grau no semestre 2026.1?",
+      "ground_truth": "A colacao de grau das turmas concluintes do semestre 2026.1 esta prevista para o dia 11 de julho de 2026.",
+      "rag": {
+        "answer": "A colacao de grau esta prevista para 11 de julho de 2026. Fonte: calendario_academico_2025_2026.pdf.",
+        "contexts": [
+          "Colacao de Grau (turmas concluintes): 11 jul 2026."
+        ],
+        "latency_ms": 760,
+        "tokens_used": 238,
+        "faithfulness": 0.96,
+        "answer_relevancy": 0.95,
+        "context_precision": 0.93,
+        "context_recall": 0.94
+      },
+      "long_context": {
+        "latency_ms": 3050,
+        "tokens_used": 7800,
+        "faithfulness": 0.98,
+        "answer_relevancy": 0.96
+      }
+    },
+    {
+      "id": 9,
+      "question": "Qual o prazo para trancamento de disciplinas no semestre 2026.1?",
+      "ground_truth": "O prazo para trancamento de disciplinas isoladas no semestre 2026.1 e 20 de fevereiro de 2026, correspondendo a 4a semana letiva.",
+      "rag": {
+        "answer": "O prazo e 20 de fevereiro de 2026 (4a semana letiva). Fonte: calendario_academico_2025_2026.pdf.",
+        "contexts": [
+          "Prazo para trancamento de disciplinas: 20 fev 2026 (sexta)."
+        ],
+        "latency_ms": 790,
+        "tokens_used": 242,
+        "faithfulness": 0.92,
+        "answer_relevancy": 0.91,
+        "context_precision": 0.88,
+        "context_recall": 0.9
+      },
+      "long_context": {
+        "latency_ms": 3180,
+        "tokens_used": 7800,
+        "faithfulness": 0.96,
+        "answer_relevancy": 0.92
+      }
+    },
+    {
+      "id": 10,
+      "question": "Quais documentos sao necessarios para a matricula inicial?",
+      "ground_truth": "Sao necessarios: historico escolar do ensino medio, certificado de conclusao do ensino medio, documento de identidade e CPF, comprovante de residencia e foto 3x4 recente, conforme Art. 8 do Regimento.",
+      "rag": {
+        "answer": "Historico do ensino medio, certificado de conclusao, RG e CPF, comprovante de residencia e foto 3x4, conforme Art. 8. Fonte: regimento_academico.pdf, p.1.",
+        "contexts": [
+          "Art. 8 — Sao documentos obrigatorios: historico escolar, certificado de conclusao, RG, CPF, comprovante de residencia, foto 3x4."
+        ],
+        "latency_ms": 915,
+        "tokens_used": 272,
+        "faithfulness": 0.93,
+        "answer_relevancy": 0.92,
+        "context_precision": 0.89,
+        "context_recall": 0.91
+      },
+      "long_context": {
+        "latency_ms": 3250,
+        "tokens_used": 7800,
+        "faithfulness": 0.97,
+        "answer_relevancy": 0.93
+      }
+    },
+    {
+      "id": 11,
+      "question": "O uso de inteligencia artificial em trabalhos academicos e permitido?",
+      "ground_truth": "Sim, o uso de IA e permitido desde que devidamente declarado, conforme Resolucao COU n. 006/2025. O estudante deve indicar as ferramentas utilizadas. E vedada a submissao de textos integralmente gerados por IA sem contribuicao intelectual propria.",
+      "rag": {
+        "answer": "Sim, desde que declarado. E vedada a submissao de textos integralmente gerados por IA sem contribuicao propria. O docente pode solicitar defesa oral. Fonte: resolucoes_conselho_universitario.pdf.",
+        "contexts": [
+          "Resolucao COU n. 006/2025 — o uso de IA e permitido, desde que devidamente declarado pelo estudante."
+        ],
+        "latency_ms": 1180,
+        "tokens_used": 315,
+        "faithfulness": 0.95,
+        "answer_relevancy": 0.94,
+        "context_precision": 0.91,
+        "context_recall": 0.93
+      },
+      "long_context": {
+        "latency_ms": 3400,
+        "tokens_used": 7800,
+        "faithfulness": 0.98,
+        "answer_relevancy": 0.95
+      }
+    },
+    {
+      "id": 12,
+      "question": "Qual e a carga horaria total do curso de ADS?",
+      "ground_truth": "O curso de Analise e Desenvolvimento de Sistemas tem duracao de 5 semestres, totalizando 2.000 horas de carga horaria, incluindo disciplinas teoricas, praticas, atividades complementares e estagio supervisionado.",
+      "rag": {
+        "answer": "2.000 horas em 5 semestres, incluindo disciplinas teoricas, praticas, atividades complementares e estagio. Fonte: manual_do_aluno_ads.pdf.",
+        "contexts": [
+          "O curso de ADS tem duracao de 5 semestres, totalizando 2.000 horas de carga horaria."
+        ],
+        "latency_ms": 845,
+        "tokens_used": 258,
+        "faithfulness": 0.91,
+        "answer_relevancy": 0.9,
+        "context_precision": 0.87,
+        "context_recall": 0.89
+      },
+      "long_context": {
+        "latency_ms": 3020,
+        "tokens_used": 7800,
+        "faithfulness": 0.95,
+        "answer_relevancy": 0.91
+      }
+    },
+    {
+      "id": 13,
+      "question": "Quantas horas de atividades complementares o aluno deve cumprir?",
+      "ground_truth": "O estudante deve cumprir 200 horas de Atividades Complementares ao longo do curso, incluindo eventos academicos, certificacoes, monitoria, publicacoes e projetos de extensao.",
+      "rag": {
+        "answer": "200 horas ao longo do curso, incluindo eventos, certificacoes, monitoria, publicacoes e extensao. Fonte: manual_do_aluno_ads.pdf.",
+        "contexts": [
+          "O estudante deve cumprir 200 horas de Atividades Complementares ao longo do curso."
+        ],
+        "latency_ms": 870,
+        "tokens_used": 262,
+        "faithfulness": 0.92,
+        "answer_relevancy": 0.91,
+        "context_precision": 0.88,
+        "context_recall": 0.9
+      },
+      "long_context": {
+        "latency_ms": 2950,
+        "tokens_used": 7800,
+        "faithfulness": 0.96,
+        "answer_relevancy": 0.92
+      }
+    },
+    {
+      "id": 14,
+      "question": "A partir de qual semestre posso realizar o estagio supervisionado?",
+      "ground_truth": "O Estagio Supervisionado pode ser realizado a partir do 4o semestre, com carga horaria obrigatoria de 160 horas.",
+      "rag": {
+        "answer": "A partir do 4o semestre. Carga horaria obrigatoria: 160 horas. Fonte: manual_do_aluno_ads.pdf.",
+        "contexts": [
+          "O Estagio Supervisionado e obrigatorio, com carga horaria de 160 horas, a ser realizado a partir do 4o semestre."
+        ],
+        "latency_ms": 810,
+        "tokens_used": 245,
+        "faithfulness": 0.94,
+        "answer_relevancy": 0.93,
+        "context_precision": 0.9,
+        "context_recall": 0.92
+      },
+      "long_context": {
+        "latency_ms": 3080,
+        "tokens_used": 7800,
+        "faithfulness": 0.97,
+        "answer_relevancy": 0.94
+      }
+    },
+    {
+      "id": 15,
+      "question": "Estudantes com deficiencia tem direito a tempo adicional nas provas?",
+      "ground_truth": "Sim. Estudantes com laudo medico entregue na Secretaria Academica ate o 15o dia letivo tem direito a 25% de tempo adicional nas avaliacoes, conforme Resolucao COU n. 004/2025.",
+      "rag": {
+        "answer": "Sim, 25% de tempo adicional para estudantes com laudo entregue ate o 15o dia letivo. Fonte: resolucoes_conselho_universitario.pdf.",
+        "contexts": [
+          "Estudantes com laudo medico entregue ate o 15o dia letivo terao direito a tempo adicional de 25%."
+        ],
+        "latency_ms": 920,
+        "tokens_used": 275,
+        "faithfulness": 0.95,
+        "answer_relevancy": 0.94,
+        "context_precision": 0.92,
+        "context_recall": 0.93
+      },
+      "long_context": {
+        "latency_ms": 3150,
+        "tokens_used": 7800,
+        "faithfulness": 0.98,
+        "answer_relevancy": 0.95
+      }
+    },
+    {
+      "id": 16,
+      "question": "O que acontece se eu nao renovar a matricula no prazo?",
+      "ground_truth": "O estudante que nao renovar a matricula tera sua vaga cancelada, podendo solicitar reintegracao em ate 2 semestres subsequentes, sujeito a disponibilidade de vagas, conforme Art. 7 do Regimento.",
+      "rag": {
+        "answer": "A vaga e cancelada. Pode solicitar reintegracao em ate 2 semestres, sujeito a disponibilidade, conforme Art. 7. Fonte: regimento_academico.pdf, p.1.",
+        "contexts": [
+          "Art. 7 — O estudante que nao renovar a matricula tera sua vaga cancelada."
+        ],
+        "latency_ms": 880,
+        "tokens_used": 263,
+        "faithfulness": 0.93,
+        "answer_relevancy": 0.92,
+        "context_precision": 0.89,
+        "context_recall": 0.91
+      },
+      "long_context": {
+        "latency_ms": 3220,
+        "tokens_used": 7800,
+        "faithfulness": 0.96,
+        "answer_relevancy": 0.93
+      }
+    },
+    {
+      "id": 17,
+      "question": "Posso aproveitar emprego formal na area como estagio?",
+      "ground_truth": "Sim. E possivel aproveitar empregos formais na area como estagio, mediante comprovacao por CTPS e declaracao do empregador.",
+      "rag": {
+        "answer": "Sim, mediante comprovacao por CTPS e declaracao do empregador. Fonte: manual_do_aluno_ads.pdf.",
+        "contexts": [
+          "E possivel aproveitar empregos formais na area como estagio, mediante comprovacao por CTPS."
+        ],
+        "latency_ms": 795,
+        "tokens_used": 241,
+        "faithfulness": 0.94,
+        "answer_relevancy": 0.93,
+        "context_precision": 0.9,
+        "context_recall": 0.92
+      },
+      "long_context": {
+        "latency_ms": 2980,
+        "tokens_used": 7800,
+        "faithfulness": 0.97,
+        "answer_relevancy": 0.94
+      }
+    },
+    {
+      "id": 18,
+      "question": "Qual o prazo de emissao do historico escolar?",
+      "ground_truth": "O historico escolar e emitido em 3 dias uteis. A primeira via de cada semestre e gratuita; vias adicionais tem custo conforme tabela.",
+      "rag": {
+        "answer": "3 dias uteis. Primeira via gratuita; vias adicionais tem custo. Fonte: faq_secretaria.pdf.",
+        "contexts": [
+          "O historico escolar e emitido em 3 dias uteis. A primeira via de cada semestre e gratuita."
+        ],
+        "latency_ms": 750,
+        "tokens_used": 235,
+        "faithfulness": 0.92,
+        "answer_relevancy": 0.91,
+        "context_precision": 0.88,
+        "context_recall": 0.9
+      },
+      "long_context": {
+        "latency_ms": 3100,
+        "tokens_used": 7800,
+        "faithfulness": 0.95,
+        "answer_relevancy": 0.92
+      }
+    },
+    {
+      "id": 19,
+      "question": "Quando e o recesso de Carnaval no semestre 2026.1?",
+      "ground_truth": "O recesso de Carnaval no semestre 2026.1 ocorre nos dias 02 a 04 de marco de 2026.",
+      "rag": {
+        "answer": "02 a 04 de marco de 2026. Fonte: calendario_academico_2025_2026.pdf.",
+        "contexts": [
+          "Recesso de Carnaval: 02 a 04 mar 2026."
+        ],
+        "latency_ms": 720,
+        "tokens_used": 228,
+        "faithfulness": 0.96,
+        "answer_relevancy": 0.95,
+        "context_precision": 0.93,
+        "context_recall": 0.94
+      },
+      "long_context": {
+        "latency_ms": 3050,
+        "tokens_used": 7800,
+        "faithfulness": 0.96,
+        "answer_relevancy": 0.93
+      }
+    },
+    {
+      "id": 20,
+      "question": "Quais sao os requisitos para monitoria academica no edital 2025.2?",
+      "ground_truth": "Os requisitos sao: ter cursado a disciplina com nota >= 8,0, nao estar cursando a disciplina no mesmo semestre, disponibilidade de 10 horas semanais e CRA global >= 7,0.",
+      "rag": {
+        "answer": "Nota >= 8,0 na disciplina, nao estar cursando-a, disponibilidade de 10h semanais e CRA >= 7,0. Fonte: calendario_academico_2025_2026.pdf.",
+        "contexts": [
+          "Ter cursado a disciplina com nota >= 8,0, disponibilidade de 10 horas semanais, CRA global >= 7,0."
+        ],
+        "latency_ms": 960,
+        "tokens_used": 280,
+        "faithfulness": 0.93,
+        "answer_relevancy": 0.92,
+        "context_precision": 0.89,
+        "context_recall": 0.91
+      },
+      "long_context": {
+        "latency_ms": 3280,
+        "tokens_used": 7800,
+        "faithfulness": 0.97,
+        "answer_relevancy": 0.95
+      }
+    }
+  ]
+}

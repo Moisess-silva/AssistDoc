@@ -1,0 +1,32 @@
+# Segredos - NUNCA commitar
+.env
+*.env
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+
+# Banco vetorial (gerado automaticamente)
+data/chroma_db/
+
+# Documentos dos usuários
+data/documents/
+
+# Node (frontend)
+node_modules/
+.next/
+dist/
+build/
+
+# IDEs
+.idea/
+.vscode/
+*.iml
+
+# OS
+.DS_Store
+Thumbs.db

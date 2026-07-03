@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AssistDoc - RF08 (RAG & Re-ranking)</title>
+    <style>
+        /* Estilização básica simulando uma interface profissional de IA */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            display: flex;
+            height: 100vh;
+            background-color: #f4f6f9;
+        }
+
+        .sidebar {
+            width: 300px;
+            background-color: #1e293b;
+            color: #fff;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .sidebar h2 {
+            font-size: 1.2rem;
+            margin: 0;
+            color: #38bdf8;
+        }
+
+        .upload-section {
+            background: #334155;
+            padding: 15px;
+            border-radius: 8px;
+        }
+
+        .upload-section input {
+            display: none;
+        }
+
+        .upload-btn {
+            display: block;
+            text-align: center;
+            background: #0284c7;
+            color: white;
+            padding: 10px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background 0.2s;
+        }
+
+        .upload-btn:hover {
+            background: #0369a1;
+        }
+
+        .doc-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .doc-item {
+            background: #475569;
+            padding: 10px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: background 0.2s;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .doc-item:hover,
+        .doc-item.active {
+            background: #38bdf8;
+            color: #0f172a;
+            font-weight: bold;
+        }
+
+        .chat-container {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            background: #fff;
+        }
+
+        .chat-header {
+            padding: 20px;
+            border-bottom: 1px solid #e2e8f0;
+            font-weight: bold;
+            font-size: 1.1rem;
+            color: #1e293b;
+        }
+
+        .chat-messages {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            background: #f8fafc;
+        }
+
+        .message {
+            max-width: 70%;
+            padding: 12px 16px;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        .message.user {
+            background: #0284c7;
+            color: white;
+            align-self: flex-end;
+            border-bottom-right-radius: 2px;
+        }
+
+        .message.bot {
+            background: #e2e8f0;
+            color: #1e293b;
+            align-self: flex-start;
+            border-bottom-left-radius: 2px;
+        }
+
+        .sources {
+            font-size: 0.8rem;
+            color: #64748b;
+            margin-top: 5px;
+            display: block;
+            border-top: 1px solid #cbd5e1;
+            padding-top: 4px;
+        }
+
+        .chat-input-area {
+            padding: 20px;
+            border-top: 1px solid #e2e8f0;
+            display: flex;
+            gap: 10px;
+            background: white;
+        }
+
+        .chat-input {
+            flex: 1;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 1rem;
+            outline: none;
+        }
+
+        .chat-input:focus {
+            border-color: #0284c7;
+        }
+
+        .send-btn {
+            background: #1e293b;
+            color: white;
+            border: none;
+            padding: 0 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .send-btn:hover {
+            background: #0f172a;
+        }
+
+        .status-loading {
+            color: #94a3b8;
+            font-size: 0.85rem;
+            text-align: center;
+            display: none;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="sidebar">
+        <h2>AssistDoc • RF08</h2>
+        <hr style="border-color: #334155; margin: 0;">
+
+        <div class="upload-section">
+            <label for="file-upload" class="upload-btn">📎 Escolher e Enviar Arquivo</label>
+            <input type="file" id="file-upload" onchange="fazerUploadDocumento(this)">
+            <div id="upload-status" class="status-loading">🔄 Indexando arquivo...</div>
+        </div>
+
+        <div>
+            <h3 style="font-size: 0.9rem; color: #94a3b8; margin-bottom: 10px;">DOCUMENTOS SELECIONADOS</h3>
+            <ul id="document-list-ui" class="doc-list">
+            </ul>
+        </div>
+    </div>
+
+    <div class="chat-container">
+        <div class="chat-header">🤖 Assistente RAG com Re-ranking (Cross-Encoder)</div>
+
+        <div id="chat-messages-ui" class="chat-messages">
+            <div class="message bot">Olá! O sistema AssistDoc está autenticado via JWT e pronto. Escolha um documento ao lado ou faça sua pergunta!</div>
+        </div>
+
+        <div class="chat-input-area">
+            <input type="text" id="chat-input-field" class="chat-input" placeholder="Digite sua dúvida sobre os documentos..." onkeypress="if(event.key === 'Enter') realizarPerguntaChat()">
+            <button class="send-btn" onclick="realizarPerguntaChat()">Enviar</button>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE_URL = 'http://127.0.0.1:8000';
+        let documentoSelecionadoNome = null;
+
+        // 1. LOGIN AUTOMÁTICO SEGURO COMPATÍVEL COM OAUTH2
+        async function realizarLoginAutomatico() {
+            console.log("🔐 Tentando autenticar no sistema de forma segura...");
+            try {
+                // Formata os dados como URL Encoded Form (Exigência do OAuth2PasswordRequestForm)
+                const detalhesLogin = new URLSearchParams();
+                detalhesLogin.append('username', 'admin');
+                detalhesLogin.append('password', 'Admin@123'); // Valida contra o Hash Bcrypt Custo 12
+
+                const response = await fetch(`${API_BASE_URL}/auth/login`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                    body: detalhesLogin
+                });
+
+                if (!response.ok) throw new Error(`Erro HTTP: ${response.status}`);
+                const data = await response.json();
+
+                localStorage.setItem('token_jwt', data.access_token);
+                console.log("✅ Autenticação JWT e validação Bcrypt realizadas com sucesso!");
+
+                await carregarDocumentos(data.access_token);
+            } catch (error) {
+                console.error("❌ Erro no login automático seguro:", error);
+            }
+        }
+
+        // 2. LISTAR DOCUMENTOS NA BARRA LATERAL
+        async function carregarDocumentos(tokenInformado = null) {
+            const token = tokenInformado || localStorage.getItem('token_jwt');
+            if (!token) return;
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/documents`, {
+                    method: 'GET',
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                if (!response.ok) throw new Error(`Erro ao buscar documentos: ${response.status}`);
+                const data = await response.json();
+                console.log("📄 Documentos carregados do backend:", data.documents);
+
+                const listUi = document.getElementById('document-list-ui');
+                listUi.innerHTML = '';
+
+                if (data.documents.length === 0) {
+                    listUi.innerHTML = '<li class="doc-item" style="background:transparent; color:#64748b; cursor:default;">Nenhum arquivo listado</li>';
+                } else {
+                    data.documents.forEach(docName => {
+                        const li = document.createElement('li');
+                        li.className = `doc-item ${documentoSelecionadoNome === docName ? 'active' : ''}`;
+                        li.innerText = docName;
+                        li.onclick = () => {
+                            documentoSelecionadoNome = docName;
+                            carregarDocumentos();
+                        };
+                        listUi.appendChild(li);
+                    });
+                }
+            } catch (error) {
+                console.error("❌ Erro ao listar documentos:", error);
+            }
+        }
+
+        // 3. FAZER UPLOAD DE ARQUIVOS (INGESTÃO)
+        async function fazerUploadDocumento(fileInput) {
+            const token = localStorage.getItem('token_jwt');
+            if (!fileInput.files || fileInput.files.length === 0) return;
+
+            const statusUi = document.getElementById('upload-status');
+            statusUi.style.display = 'block'; // Mostra o "Indexando..."
+
+            const formData = new FormData();
+            formData.append('file', fileInput.files[0]);
+
+            console.log("📤 Enviando arquivo para indexação...");
+            try {
+                const response = await fetch(`${API_BASE_URL}/documents/upload`, {
+                    method: 'POST',
+                    headers: { 'Authorization': `Bearer ${token}` },
+                    body: formData
+                });
+                if (!response.ok) throw new Error("Falha no upload");
+
+                const data = await response.json();
+                console.log("✅ Documento indexado com sucesso!", data);
+                documentoSelecionadoNome = data.document.filename;
+                await carregarDocumentos();
+            } catch (error) {
+                console.error("❌ Erro no upload:", error);
+                alert("Erro ao enviar arquivo. Verifique o console.");
+            } finally {
+                statusUi.style.display = 'none'; // Oculta o carregamento
+                fileInput.value = ''; // Limpa o input
+            }
+        }
+
+        // 4. DISPARAR PERGUNTA NO CHAT
+        async function realizarPerguntaChat() {
+            const inputField = document.getElementById('chat-input-field');
+            const textoPergunta = inputField.value.trim();
+            if (!textoPergunta) return;
+
+            const token = localStorage.getItem('token_jwt');
+            const chatUi = document.getElementById('chat-messages-ui');
+
+            // Renderiza pergunta do usuário na tela
+            chatUi.innerHTML += `<div class="message user">${textoPergunta}</div>`;
+            inputField.value = '';
+            chatUi.scrollTop = chatUi.scrollHeight;
+
+            // Renderiza indicador de digitação do Bot
+            const botLoadingId = 'bot-loading-' + Date.now();
+            chatUi.innerHTML += `<div class="message bot" id="${botLoadingId}">🔄 Processando resposta com Re-ranking...</div>`;
+            chatUi.scrollTop = chatUi.scrollHeight;
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/ask`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`
+                    },
+                    body: JSON.stringify({
+                        question: textoPergunta,
+                        mode: "auto",
+                        document_id: documentoSelecionadoNome,
+                        conversation_history: []
+                    })
+                });
+
+                const loadingEl = document.getElementById(botLoadingId);
+                if (loadingEl) loadingEl.remove();
+
+                if (!response.ok) throw new Error("Erro na resposta da IA");
+                const data = await response.json();
+
+                // Adiciona resposta com as fontes na interface
+                chatUi.innerHTML += `
+                    <div class="message bot">
+                        ${data.answer}
+                        <span class="sources">📍 <b>Fonte:</b> ${data.sources[0].filename} (Latência: ${data.latency_ms}ms)</span>
+                    </div>
+                `;
+                chatUi.scrollTop = chatUi.scrollHeight;
+            } catch (error) {
+                console.error("❌ Erro ao enviar pergunta:", error);
+                const loadingEl = document.getElementById(botLoadingId);
+                if (loadingEl) loadingEl.innerText = "❌ Falha ao obter resposta do backend.";
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', realizarLoginAutomatico);
+    </script>
+</body>
+
+</html>
